@@ -1,28 +1,27 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Portfolio Web Application</title>
-    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}Home{% endblock %} | April's Portfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
 </head>
 <body>
-    <nav class="navbar">
-        <div class="logo">MyPortfolio</div>
-        <ul class="nav-links">
-            <li><a href="{{ url_for('home') }}">Home</a></li>
-            <li><a href="{{ url_for('profile') }}">Profile</a></li>
-            <li><a href="{{ url_for('area') }}">Area Calculator</a></li>
-            <li><a href="{{ url_for('linked_list') }}">Linked List UI</a></li>
-        </ul>
-    </nav>
+  {% set page = request.endpoint %}
+  <nav class="tabs">
+    <a href="{{ url_for('index') }}" class="{{ 'active' if page == 'index' }}">🏠 Home</a>
+    <a href="{{ url_for('profile') }}" class="{{ 'active' if page == 'profile' }}">🙋 Profile</a>
+    <a href="{{ url_for('contact') }}" class="{{ 'active' if page == 'contact' }}">✉️ Contact</a>
+    <a href="{{ url_for('works') }}" class="{{ 'active' if page in ('works', 'work_detail') }}">🛠️ Works</a>
+  </nav>
 
-    <main class="container">
-        {% block content %}{% endblock %}
-    </main>
-</body>
-</html>er">
-        {% block content %}{% endblock %}
-    </main>
+  <main class="container">
+    {% block content %}{% endblock %}
+  </main>
+
+  <footer class="footer">🔔 Made with love, powered by Flask 🔔</footer>
+  {% block scripts %}{% endblock %}
 </body>
 </html>
