@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block title %}{{ work.title }}{% endblock %}
+{% block content %}
+<section class="panel">
+  <a class="back" href="{{ url_for('works') }}">← Back to Works</a>
+  <h1 class="panel-title">{{ work.icon }} {{ work.title }}</h1>
+  <p class="muted">{{ work.desc }}</p>
+  {% block tool %}{% endblock %}
+</section>
+{% endblock %}
+{% block scripts %}<script src="{{ url_for('static', filename='js/works.js') }}" defer></script>{% endblock %}
