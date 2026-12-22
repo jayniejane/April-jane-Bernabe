@@ -1,7 +1,17 @@
-{% extends 'base.html' %}
+{% extends "base.html" %}
+{% block title %}Home{% endblock %}
 {% block content %}
-    <h1>Welcome to My Portfolio</h1>
-    <p style="margin-top: 1rem; color: #94a3b8;">
-        Explore my personal background, contact details, math helpers, and interactive data structures!
-    </p>
+<section class="hero">
+  <div class="collar"><span class="bell"></span></div>
+  <h1>April's Portfolio</h1>
+</section>
+
+<p class="intro">Hi! Feel free to check out my profile, browse my works, and find my contacts below.</p>
+
+<section class="card-grid">
+  <a class="menu-card" href="{{ url_for('profile') }}"><span class="emoji">🙋</span>Profile</a>
+  <a class="menu-card" href="{{ url_for('works') }}"><span class="emoji">🛠️</span>Works</a>
+  <a class="menu-card" href="{{ url_for('contact') }}"><span class="emoji">✉️</span>Contact</a>
+  <a class="menu-card" href="https://github.com/your-username" target="_blank" rel="noopener"><span class="emoji">🐙</span>GitHub</a>
+</section>
 {% endblock %}
