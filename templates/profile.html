@@ -1,13 +1,51 @@
-{% extends 'base.html' %}
+{% extends "base.html" %}
+{% block title %}Profile{% endblock %}
 {% block content %}
-    <h1>About Me</h1>
-    <div class="card" style="margin-top: 1rem;">
-        <h2>April Jane Bernabe</h2>
-        <p style="margin-top: 0.5rem; color: #cbd5e1;">
-            <strong>Course:</strong> Bachelor of Science in Computer Engineering (BSCpE 2-1)<br>
-        </p>
-        <p style="margin-top: 0.5rem; color: #cbd5e1;">
-            Focused on software engineering, web development, and embedded systems.
-        </p>
+<style>
+  .profile .photo-box {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.65rem;
+  }
+  .profile .photo-box img {
+    width: 190px;
+    height: 210px;
+    object-fit: cover;
+    object-position: top center;
+    border-radius: 18px;
+    border: 3px solid #0093E9;
+    background: #F0F8FF;
+    box-shadow: 0 6px 14px rgba(0, 91, 150, 0.16);
+  }
+  .profile .photo-box h2 {
+    margin: 0;
+    font-size: 1rem;
+    text-align: center;
+    color: #005B96;
+  }
+</style>
+
+<section class="panel">
+  <h1 class="panel-title">My Profile</h1>
+  <div class="profile">
+    <div class="photo-box">
+      <img src="{{ url_for('static', filename='images/profile.jpg') }}"
+           onerror="this.onerror=null;this.src='{{ url_for('static', filename='images/placeholder.svg') }}'"
+           alt="Photo of {{ p.name }}">
+      <h2>{{ p.name }}</h2>
     </div>
+
+    <div class="info">
+      <h3 class="ribbon">Personal Info</h3>
+      <dl class="info-list">
+        <div><dt>Name</dt><dd>{{ p.name }}</dd></div>
+        <div><dt>MBTI</dt><dd>{{ p.mbti }}</dd></div>
+        <div><dt>Zodiac Sign</dt><dd>{{ p.zodiac }}</dd></div>
+        <div><dt>Birthday</dt><dd>{{ p.birthday }}</dd></div>
+        <div><dt>Favorite Color</dt><dd>{{ p.color }}</dd></div>
+      </dl>
+    </div>
+  </div>
+</section>
 {% endblock %}
