@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block title %}Contact{% endblock %}
+{% block content %}
+<section class="panel">
+  <h1 class="panel-title">Contact</h1>
+  <div class="contact-grid">
+    <form class="tool-form" data-api="{{ url_for('api', slug='contact') }}" data-output="#output">
+      <h3>✉️ Send me a message</h3>
+      <label>Your name</label>
+      <input type="text" name="name" placeholder="e.g. Juan Dela Cruz" autocomplete="off">
+      <label>Your email</label>
+      <input type="email" name="email" placeholder="you@example.com" autocomplete="off">
+      <label>Message</label>
+      <textarea name="message" rows="5" placeholder="Write your message here..."></textarea>
+      <button class="btn">Send message</button>
+      <div id="output" class="output"></div>
+    </form>
+
+    <div class="links">
+      <h3>Find me here:</h3>
+      <a class="link-card" href="#">📘 Facebook<small>facebook.com/your-name</small></a>
+      <a class="link-card" href="https://github.com/your-username" target="_blank" rel="noopener">🐙 GitHub<small>github.com/your-username</small></a>
+      <a class="link-card" href="mailto:you@example.com">📧 Email<small>you@example.com</small></a>
+      <a class="link-card" href="#">💼 LinkedIn<small>April Jane Bernabe</small></a>
+    </div>
+  </div>
+</section>
+{% endblock %}
+{% block scripts %}<script src="{{ url_for('static', filename='js/works.js') }}" defer></script>{% endblock %}
